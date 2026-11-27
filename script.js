@@ -88,6 +88,14 @@ document.querySelectorAll("#galleryGrid .item img").forEach((img) => {
   img.closest(".item").style.setProperty("--bgimg", 'url("' + img.getAttribute("src") + '")');
 });
 
+document.querySelectorAll("#galleryGrid .item video").forEach((v) => {
+  v.closest(".item").style.setProperty("--bgimg", 'url("' + v.getAttribute("poster") + '")');
+  // hanya satu video yang diputar dalam satu waktu
+  v.addEventListener("play", () => {
+    document.querySelectorAll("#galleryGrid .item video").forEach((o) => o !== v && o.pause());
+  });
+});
+
 // 8. Tinggi area bawah hero (tagline + ikon) dipakai untuk menempatkan foto & judul
 const heroEl = document.querySelector(".hero");
 function setHeroVars() {

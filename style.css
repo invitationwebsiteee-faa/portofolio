@@ -309,3 +309,7 @@ button { font: inherit; cursor: pointer; }
   .hero__cutout img { height: 195%; /* crop sampai pinggang: makin besar = crop makin ke atas */ }
   .hero__tagline { text-shadow: 0 0 6px var(--butter), 0 0 3px var(--butter); max-width: 36vw; font-size: clamp(.5rem, 2.2vw, .98rem); line-height: 1.35; }
 }
+
+/* video di galeri: tetap utuh (9:16) di dalam tile 16:9 */
+.item video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: transparent; z-index: 1; }
+.item--video figcaption { z-index: 2; pointer-events: none; }
