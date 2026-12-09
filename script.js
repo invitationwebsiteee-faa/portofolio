@@ -84,6 +84,9 @@ items.forEach((it) => {
     if (im) s.style.setProperty("--bgimg", 'url("' + im.getAttribute("src") + '")');
   });
   it.dataset.cur = "0";
+  // titik penanda dibuat sesuai jumlah slide
+  const dots = it.querySelector(".dots");
+  if (dots) dots.innerHTML = [...it.querySelectorAll(".slide")].map((_, k) => (k ? "<i></i>" : '<i class="on"></i>')).join("");
 });
 function setSlide(it, i) {
   const slides = it.querySelectorAll(".slide");
